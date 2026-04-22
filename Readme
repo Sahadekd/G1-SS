@@ -1,0 +1,170 @@
+# 🔐G1 SS
+
+Este projeto implementa uma solução de segurança para o envio e armazenamento de documentos entre setores de uma empresa, atendendo aos seguintes requisitos:
+
+* Confidencialidade dos dados
+* Integridade das informações
+* Autenticidade do remetente
+* Troca segura de chaves
+
+A solução utiliza **criptografia híbrida**, combinando técnicas de criptografia simétrica, assimétrica e assinatura digital.
+
+---
+
+## 🧠 Tecnologias e Conceitos Utilizados
+
+* **Criptografia Simétrica (AES-256-CBC)**
+  Utilizada para proteger o conteúdo dos documentos.
+
+* **Criptografia Assimétrica (RSA 2048 bits)**
+  Utilizada para troca segura da chave AES.
+
+* **Função Hash (SHA-256)**
+  Utilizada na geração de assinaturas digitais.
+
+* **Assinatura Digital**
+  Garante autenticidade e integridade dos documentos.
+
+---
+
+## 🎯 Atendedimento dos requisitos
+
+### ✅ Cenário 1 – Envio seguro de documentos
+
+O conteúdo do documento é criptografado utilizando **AES**, tornando-o ilegível durante a transmissão.
+
+---
+
+### ✅ Cenário 2 – Confirmação de autoria e integridade
+
+O documento é assinado digitalmente com a **chave privada do remetente**.
+O destinatário utiliza a **chave pública** para verificar:
+
+* Se o documento foi realmente enviado pelo remetente
+* Se não sofreu alterações
+
+---
+
+### ✅ Cenário 3 – Proteção de arquivos armazenados
+
+Os documentos são armazenados de forma criptografada com **AES**, garantindo proteção mesmo em caso de acesso indevido ao servidor.
+
+---
+
+### ✅ Cenário 4 – Troca segura de chaves
+
+A chave AES é criptografada utilizando a **chave pública do destinatário**, evitando o compartilhamento manual de segredos.
+
+---
+
+## 🔄 Fluxo de Funcionamento
+
+```
+                📤 REMETENTE
+        --------------------------------
+        Documento original
+                |
+                v
+        [1] Gerar chave AES
+                |
+                v
+        [2] Criptografar documento (AES)
+                |
+                v
+        Documento criptografado
+                |
+                +------------------------+
+                |                        |
+                v                        v
+   [3] Gerar hash + assinar       [4] Criptografar chave AES
+       (chave privada)               (chave pública destino)
+                |                        |
+                v                        v
+          Assinatura              Chave AES criptografada
+                |                        |
+                +-----------+------------+
+                            |
+                            v
+                    📡 ENVIO
+                            |
+                            v
+                📥 DESTINATÁRIO
+        --------------------------------
+                            |
+                            v
+        [5] Descriptografar chave AES
+            (chave privada destino)
+                            |
+                            v
+        [6] Descriptografar documento (AES)
+                            |
+                            v
+        Documento original recuperado
+                            |
+                            v
+        [7] Verificar assinatura
+            (chave pública remetente)
+                            |
+                            v
+        ✔ Integridade + Autenticidade
+```
+
+---
+
+## 🚀 Execução do Projeto
+
+### 1. Pré-requisitos
+
+* Node.js instalado
+
+---
+
+### 2. Executar o código
+
+```bash
+node index.js
+```
+
+---
+
+## 🧪 Testes realizados
+
+### 🔐 Confidencialidade
+
+* O documento criptografado não pode ser lido diretamente.
+
+---
+
+### ✍️ Integridade
+
+* Ao alterar o conteúdo do documento, a assinatura digital se torna inválida.
+
+---
+
+### 👤 Autenticidade
+
+* Apenas a chave pública correta do remetente valida a assinatura.
+
+---
+
+### 🔑 Troca de chave segura
+
+* Apenas o destinatário consegue descriptografar a chave AES.
+
+---
+
+### 💾 Armazenamento seguro
+
+* Os dados armazenados permanecem criptografados e protegidos.
+
+---
+
+## 🧠 Conclusão
+
+A solução implementada utiliza criptografia híbrida para garantir segurança completa no sistema, combinando:
+
+* Desempenho (AES)
+* Segurança na troca de chaves (RSA)
+* Garantia de autoria e integridade (assinatura digital)
+
+Atendendo integralmente aos requisitos propostos na atividade.
